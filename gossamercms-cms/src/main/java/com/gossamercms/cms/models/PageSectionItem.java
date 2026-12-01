@@ -1,6 +1,7 @@
 package com.gossamercms.cms.models;
 
 import com.gossamercms.cms.dtos.PageSectionItemDto;
+import com.gossamercms.mvc.helpers.annotations.JsonColumn;
 import com.gossamercms.mvc.models.BaseModel;
 import com.gossamercms.mvc.models.ModelMeta;
 import lombok.Builder;
@@ -8,7 +9,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.math.BigDecimal;
+import java.util.Map;
 import java.util.UUID;
 import java.time.Instant;
 
@@ -21,10 +22,8 @@ public class PageSectionItem implements BaseModel{
     private UUID id;
     private UUID sectionId;
     private Integer sortOrder;
-    private String title;
-    private String body;
-    private String question;
-    private String answer;
+    @JsonColumn
+    private Map<String, Object> data;
     private Instant deletedAt;
     private Instant createdAt;
     private Instant updatedAt;
@@ -34,10 +33,7 @@ public class PageSectionItem implements BaseModel{
             .id(id)
             .sectionId(sectionId)
             .sortOrder(sortOrder)
-            .title(title)
-            .body(body)
-            .question(question)
-            .answer(answer)
+            .data(data)
             .deletedAt(deletedAt)
             .createdAt(createdAt)
             .updatedAt(updatedAt)
@@ -49,10 +45,7 @@ public static final ModelMeta META = ModelMeta.builderWithId("cms_page_section_i
     .column("id", UUID.class)
     .column("sectionId", UUID.class)
     .column("sortOrder", Integer.class)
-    .column("title", String.class)
-    .column("body", String.class)
-    .column("question", String.class)
-    .column("answer", String.class)
+    .column("data", Map.class)
     .column("deletedAt", Instant.class)
     .column("createdAt", Instant.class)
     .column("updatedAt", Instant.class)

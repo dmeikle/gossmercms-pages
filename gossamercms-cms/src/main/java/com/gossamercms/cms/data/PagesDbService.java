@@ -80,11 +80,8 @@ public class PagesDbService extends BaseDbService<Page, PageDto> {
                                             'id', i.id,
                                             'sectionId', i."sectionId",
                                             'sortOrder', i."sortOrder",
-                                            'title', i.title,
-                                            'body', i.body,
-                                            'question', i.question,
-                                            'answer', i.answer,
-                                            'createdAt', i."createdAt" AT TIME ZONE 'UTC'
+                                            'createdAt', i."createdAt" AT TIME ZONE 'UTC',
+                                            'data', COALESCE(i.data, '{}'::jsonb)
                                         )
                                         ORDER BY i."sortOrder"
                                     )

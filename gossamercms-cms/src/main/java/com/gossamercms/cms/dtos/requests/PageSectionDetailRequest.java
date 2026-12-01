@@ -12,6 +12,7 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 public class PageSectionDetailRequest {
+    private UUID id;
     private UUID sectionId;
     private Integer sortOrder;
     private String label;

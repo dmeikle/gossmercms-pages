@@ -23,6 +23,7 @@ public class PageSectionIncludesController extends TypedBaseController<PageSecti
     @Override
         protected PageSectionIncludeDto toDto(PageSectionIncludeRequest request) {
             return PageSectionIncludeDto.builder()
+                        .id(request.getId())
                         .sectionId(request.getSectionId())
                         .sortOrder(request.getSortOrder())
                         .text(request.getText())

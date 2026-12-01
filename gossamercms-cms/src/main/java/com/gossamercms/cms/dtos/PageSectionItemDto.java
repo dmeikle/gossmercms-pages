@@ -7,7 +7,7 @@ import lombok.Data;
 import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
 
-import java.math.BigDecimal;
+import java.util.Map;
 import java.util.UUID;
 import java.time.Instant;
 
@@ -19,10 +19,7 @@ public class PageSectionItemDto implements DtoWithId{
     private UUID id;
     private UUID sectionId;
     private Integer sortOrder;
-    private String title;
-    private String body;
-    private String question;
-    private String answer;
+    private Map<String, Object> data;
     private Instant deletedAt;
     private Instant createdAt;
     private Instant updatedAt;
@@ -32,10 +29,7 @@ public class PageSectionItemDto implements DtoWithId{
             .id(id)
             .sectionId(sectionId)
             .sortOrder(sortOrder)
-            .title(title)
-            .body(body)
-            .question(question)
-            .answer(answer)
+            .data(data)
             .deletedAt(deletedAt)
             .createdAt(createdAt)
             .updatedAt(updatedAt)

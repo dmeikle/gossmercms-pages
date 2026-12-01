@@ -23,6 +23,7 @@ public class PageSectionDetailsController extends TypedBaseController<PageSectio
     @Override
         protected PageSectionDetailDto toDto(PageSectionDetailRequest request) {
             return PageSectionDetailDto.builder()
+                        .id(request.getId())
                         .sectionId(request.getSectionId())
                         .sortOrder(request.getSortOrder())
                         .label(request.getLabel())

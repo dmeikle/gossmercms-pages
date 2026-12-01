@@ -12,6 +12,8 @@ import com.gossamercms.mvc.controllers.TypedBaseController;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.LinkedHashMap;
+
 
 @RestController
 @RequestMapping("/cms/page-section-items")
@@ -23,12 +25,10 @@ public class PageSectionItemsController extends TypedBaseController<PageSectionI
     @Override
         protected PageSectionItemDto toDto(PageSectionItemRequest request) {
             return PageSectionItemDto.builder()
+                        .id(request.getId())
                         .sectionId(request.getSectionId())
                         .sortOrder(request.getSortOrder())
-                        .title(request.getTitle())
-                        .body(request.getBody())
-                        .question(request.getQuestion())
-                        .answer(request.getAnswer())
+                        .data(request.getData() == null ? new LinkedHashMap<>() : request.getData())
                         .build();
 
         }
@@ -39,10 +39,7 @@ public class PageSectionItemsController extends TypedBaseController<PageSectionI
                            .id(dto.getId())
                            .sectionId(dto.getSectionId())
                            .sortOrder(dto.getSortOrder())
-                           .title(dto.getTitle())
-                           .body(dto.getBody())
-                           .question(dto.getQuestion())
-                           .answer(dto.getAnswer())
+                           .data(dto.getData())
                            .createdAt(dto.getCreatedAt())
                            .build();
 
