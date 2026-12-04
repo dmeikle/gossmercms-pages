@@ -1,0 +1,36 @@
+# Add this service to /opt/apps/compose.yaml. Keep the existing external
+# gossamer-backend network and the Resonance, Cedar Demo, and Quantum services.
+# Add the same token to the Quantum service environment. Do not publish a port.
+
+  quantum-prerender:
+    build:
+      context: /opt/apps/quantum-prerender
+      dockerfile: Dockerfile
+    image: quantum-prerender:demo
+    container_name: quantum-prerender
+    user: "1000:983"
+    networks:
+      - backend
+    environment:
+      PUBLIC_ROOT: /app/public
+      CMS_API_URL: http://gossamer-quantum:8080/api1.0
+      CALLBACK_BASE_URL: http://gossamer-quantum:8080/api1.0
+      PUBLIC_ORIGIN: https://quantumunit.com
+      STATIC_GENERATION_TOKEN: ${STATIC_GENERATION_TOKEN}
+      PORT: "8095"
+      RENDER_CONCURRENCY: "1"
+      PAGE_TIMEOUT_MS: "45000"
+      JOB_TIMEOUT_MS: "1200000"
+      PUPPETEER_EXECUTABLE_PATH: /usr/bin/chromium
+      CHROMIUM_NO_SANDBOX: "true"
+    volumes:
+      - /var/www/quantum/public:/app/public:rw
+    mem_limit: 1g
+    cpus: 1.0
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8095/health').then((response)=>process.exit(response.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    restart: unless-stopped

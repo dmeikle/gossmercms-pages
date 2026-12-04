@@ -3,11 +3,13 @@ package com.gossamercms.cms.adapters.inbound;
 
 import com.gossamercms.cms.dtos.PageDto;
 import com.gossamercms.cms.dtos.requests.PageRequest;
+import com.gossamercms.cms.dtos.responses.MenuResponse;
 import com.gossamercms.cms.dtos.responses.PageListResponse;
 import com.gossamercms.cms.dtos.responses.AdminPageResponse;
 import com.gossamercms.cms.handlers.PagesHandler;
 import com.gossamercms.cms.models.Page;
 import com.gossamercms.mvc.controllers.BaseController;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -48,4 +50,9 @@ public class AdminPagesController extends BaseController<Page, PageDto, PageRequ
                            .build();
 
         }
+//
+//        @GetMapping("/menu")
+//        public MenuResponse getMenu() {
+//            return ((PagesHandler) this.handler).getMenuPages();
+//        }
 }

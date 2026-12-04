@@ -153,6 +153,10 @@ public class PagesDbService extends BaseDbService<Page, PageDto> {
                 SELECT p.id,
                        p.title,
                        p.slug,
+                       p.description,
+                       p."seoTitle",
+                       p."seoDescription",
+                       p."seoImage",
                        p.status,
                        p."createdAt"
                 FROM cms_pages p
@@ -168,6 +172,10 @@ public class PagesDbService extends BaseDbService<Page, PageDto> {
                             .id(rs.getObject("id", UUID.class))
                             .title(rs.getString("title"))
                             .slug(rs.getString("slug"))
+                            .description(rs.getString("description"))
+                            .seoTitle(rs.getString("seoTitle"))
+                            .seoDescription(rs.getString("seoDescription"))
+                            .seoImage(rs.getString("seoImage"))
                             .status(rs.getString("status"))
                             .createdAt(createdAt == null ? null : createdAt.toInstant())
                             .build();
